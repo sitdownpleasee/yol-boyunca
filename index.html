@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yol boyu çalış</title>
+<meta name="claude:search" content="Türkiye haritasında otobüs yolculuğu temalı çalışma sayacı. 1 ile 15 saat arası bir güzergâh seçilir, ışık 50 dakika çalışma ve 10 dakika molayla ilerler.">
+<style>
+:root{color-scheme:dark;--sky:#1c2a48;--ink:#f6ead8;--gold:#ffd38a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+h1{font:italic 500 36px Georgia,serif;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+button{font:inherit;background:none;color:var(--ink);border:1px solid #f6ead855;border-radius:20px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#1c2a48}
+#t{font-size:56px;font-weight:200;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto}
+text{font:italic 22px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:#1c2a48;stroke-width:5px}
+</style>
+</head>
+<body><main>
+<h1>Yol boyu çalış</h1>
+<div>Kaç saat çalışacaksın?</div>
+<div class="row" id="hours"></div>
+<div class="row" id="routes"></div>
+<div class="row"><span id="t"></span><span id="info"></span><button id="go"></button><button id="re">Sıfırla</button></div>
+<svg viewBox="0 0 1570 670" role="img" aria-label="Seçilen güzergâhı gösteren Türkiye haritası">
+<path d="M38 231L19 234L14 231L19 225L30 221L33 221L38 227L38 231ZM1281 90L1286 92L1296 95L1302 98L1306 99L1314 92L1326 92L1337 93L1342 94L1349 96L1357 98L1361 95L1365 86L1367 85L1369 84L1375 83L1380 84L1383 85L1386 93L1393 95L1405 107L1412 111L1414 113L1411 116L1412 119L1416 122L1422 124L1429 123L1432 125L1435 127L1435 130L1435 132L1436 136L1442 142L1447 146L1450 150L1456 164L1458 171L1457 179L1453 186L1446 196L1448 199L1449 205L1449 209L1454 220L1457 228L1455 230L1453 232L1463 238L1475 243L1480 243L1494 241L1503 241L1512 245L1525 256L1539 271L1541 275L1543 277L1545 280L1543 280L1538 277L1527 268L1521 272L1516 279L1511 304L1507 306L1499 306L1490 306L1484 307L1482 308L1483 311L1485 315L1486 320L1486 324L1490 328L1494 332L1495 336L1494 341L1493 345L1492 347L1494 354L1499 361L1502 363L1501 377L1502 383L1504 392L1503 406L1504 409L1505 411L1510 411L1514 412L1516 415L1516 416L1510 423L1510 427L1508 434L1506 438L1501 445L1498 452L1497 458L1498 461L1507 462L1512 466L1525 475L1527 478L1524 484L1524 486L1525 489L1526 494L1526 499L1526 506L1528 508L1537 514L1543 521L1544 523L1541 529L1541 535L1541 536L1539 534L1534 533L1528 533L1525 535L1520 539L1512 545L1506 550L1503 553L1500 553L1497 550L1496 545L1497 530L1495 525L1492 522L1489 520L1485 519L1481 519L1475 523L1467 528L1454 528L1446 527L1441 526L1425 519L1421 519L1415 516L1408 513L1395 518L1389 517L1382 513L1379 514L1371 525L1357 538L1349 540L1345 527L1342 523L1340 522L1336 521L1334 521L1325 530L1311 535L1300 538L1281 542L1267 544L1261 544L1248 542L1237 540L1225 540L1217 541L1196 550L1161 569L1135 578L1120 581L1109 583L1089 583L1073 582L1061 582L1055 580L1046 572L1035 565L1031 563L1024 562L1015 561L993 572L985 575L978 577L962 584L955 587L946 587L935 586L925 586L919 581L915 575L902 572L893 571L890 573L888 581L884 601L883 606L891 626L891 629L885 630L878 630L874 632L870 635L868 652L860 656L856 659L852 670L850 670L837 662L832 661L836 653L831 636L825 621L831 611L842 599L855 585L855 577L854 570L851 566L844 560L832 566L824 573L819 575L813 579L810 586L803 592L792 594L774 588L755 579L745 571L736 570L728 573L704 591L682 618L676 623L656 634L642 638L635 637L608 642L594 643L584 649L563 643L550 634L543 626L531 607L522 598L502 590L468 571L459 569L436 566L412 564L406 572L405 599L400 607L399 621L396 625L391 628L384 623L379 621L367 627L343 636L335 637L308 626L298 620L292 612L289 600L285 593L285 588L283 582L278 580L272 584L265 584L258 581L239 571L224 570L216 583L209 587L202 588L201 584L207 576L184 578L173 584L163 583L156 580L157 577L165 575L171 573L195 570L201 568L207 559L218 551L220 548L211 548L173 550L148 549L145 553L141 553L140 543L144 538L150 538L163 534L162 525L152 519L150 516L143 515L137 511L136 501L132 489L125 484L126 481L138 477L140 461L139 451L133 450L116 442L110 443L105 435L95 429L90 431L86 434L82 432L74 427L67 424L63 420L67 411L73 411L74 404L70 391L70 385L75 383L81 385L87 392L89 399L88 406L91 413L94 415L96 407L98 406L102 409L109 411L128 406L131 403L118 403L113 400L107 392L104 385L103 382L101 376L103 374L113 370L121 358L118 355L114 354L109 355L105 351L105 345L108 341L108 335L97 320L95 317L97 312L105 304L113 294L112 291L106 289L79 294L68 297L49 299L48 294L48 289L52 280L52 258L55 246L65 242L78 225L99 204L121 204L130 199L143 198L145 202L147 206L158 212L178 211L183 209L188 206L179 196L182 193L190 192L199 195L200 197L197 200L194 206L197 207L223 204L250 206L259 205L281 205L284 202L278 197L272 196L267 193L263 190L277 181L284 179L321 173L348 170L348 167L344 167L309 162L301 158L289 149L287 147L284 142L285 132L287 125L292 120L306 120L353 127L388 123L425 134L460 132L468 127L477 110L527 83L544 68L563 60L596 52L623 40L631 39L695 45L740 45L760 34L772 38L771 42L769 45L770 52L777 62L784 68L805 78L834 70L838 71L844 73L854 99L862 108L872 115L881 116L887 110L892 107L902 106L919 115L925 124L955 131L981 135L993 143L1031 150L1045 149L1068 141L1114 132L1145 145L1153 146L1160 145L1170 149L1181 147L1215 132L1226 123L1237 121L1247 116L1273 100L1281 90ZM201 44L199 56L204 68L216 86L228 95L276 117L285 119L283 128L280 137L277 142L262 145L224 136L214 134L207 137L194 144L180 141L160 145L154 159L141 175L118 187L102 194L78 218L66 232L62 235L56 237L58 230L61 224L60 219L60 213L68 205L76 199L98 189L103 181L86 181L69 183L58 182L48 182L45 175L43 171L46 169L49 168L54 161L59 155L67 147L68 143L68 139L67 136L66 133L66 128L67 118L83 108L88 107L90 102L89 91L86 82L84 81L80 78L77 75L73 72L66 70L65 67L66 64L69 61L81 59L82 56L84 51L86 46L89 44L94 45L104 43L111 42L118 38L121 35L135 33L139 31L143 33L149 38L158 46L163 49L167 48L173 45L179 45L184 45L187 43L190 42L201 44Z" fill="#3d5850" stroke="#e9b48a" stroke-width="2"/>
+<path id="road" fill="none" stroke="#f6ead8" stroke-width="4" stroke-dasharray="4 9"/>
+<path id="done" fill="none" stroke="#ffd38a" stroke-width="6"/>
+<g id="names"></g><circle id="dot" r="11" fill="#fff3d0" stroke="#ffd38a" stroke-width="9" stroke-opacity=".5"/>
+</svg>
+<p>Süreler yaklaşık otobüs süreleridir; firmaya, molaya ve trafiğe göre değişir. Haritadaki çizgi gerçek karayolunu izlemez.</p>
+<p id="ml"></p><div id="om" style="height:65vh;color:#000"></div><p id="on"></p>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const LF=window.L;
+document.querySelector('svg').style.display='none';
+const map=LF.map('om').setView([39,35],6),grp=LF.layerGroup().addTo(map);
+LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap katkıcıları, rota: OSRM'}).addTo(map);
+let drawn='',pts=[],cum=[],light,trail;
+const at=f=>{const d=f*cum[cum.length-1];let i=1;while(i<cum.length-1&&cum[i]<d)i++;const t=(d-cum[i-1])/((cum[i]-cum[i-1])||1),a=pts[i-1],b=pts[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
+async function load(){
+const key=h+name;drawn=key;pts=[];grp.clearLayers();$('on').textContent='Güzergâh yükleniyor…';
+let line,real=true;
+try{line=JSON.parse(localStorage.getItem('rota:'+name))}catch(e){}
+if(!line)try{
+const q=name.split('-').map(c=>C[c].join(',')).join(';');
+const j=await(await fetch('https://router.project-osrm.org/route/v1/driving/'+q+'?overview=full&geometries=geojson')).json();
+line=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
+try{localStorage.setItem('rota:'+name,JSON.stringify(line))}catch(e){}
+}catch(e){real=false;line=name.split('-').map(c=>[C[c][1],C[c][0]])}
+if(drawn!==key)return;
+pts=line;cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*.77));
+grp.addLayer(LF.polyline(pts,{color:'#1c2a48',weight:4,opacity:.45}));map.fitBounds(pts,{padding:[30,30]});
+for(let i=1;i<h;i++)grp.addLayer(LF.circleMarker(at(i/h),{radius:7,color:'#0b7a67',fillOpacity:1}).bindTooltip(i+'. mola',{permanent:h<7}));
+light=LF.circleMarker(at(0),{radius:11,color:'#1c2a48',weight:3,fillColor:'#ffd38a',fillOpacity:1});grp.addLayer(light);trail=LF.polyline([],{color:'#ffc22e',weight:8});grp.addLayer(trail);
+$('on').textContent=real?'':'Yol verisi alınamadı, şehirler düz çizgiyle birleştirildi.'}
+setInterval(()=>{if(drawn!==h+name)load();if(pts.length){const e=Math.min(h*3600,used+(from?(Date.now()-from)/1000:0)),k=Math.min(h-1,e/3600|0);const f=(k*3000+Math.min(e-k*3600,3000))/(h*3000),p=at(f),d=f*cum[cum.length-1],on=e>0||!!from;
+light.setLatLng(p).setStyle({opacity:on?1:0,fillOpacity:on?1:0});trail.setLatLngs(on?[...pts.filter((_,i)=>cum[i]<d),p]:[]);light.bringToFront()}},500);
+</script>
+<script>
+let M={key:h+name,list:[],at:0};
+try{const x=JSON.parse(localStorage.getItem('mola'));if(x&&x.key===M.key)M=x}catch(e){}
+const fmt=ms=>{const t=Math.round(ms/1000);return (t/60|0)+' dk '+t%60+' sn'};
+function show(){
+if(M.key!==h+name)M={key:h+name,list:[],at:0};
+const all=M.at?[...M.list,Date.now()-M.at]:M.list;
+$('ml').textContent=all.length?'Durdurma molaları: '+all.map((v,i)=>(i+1)+'. '+fmt(v)).join(', ')+' (toplam '+fmt(all.reduce((a,b)=>a+b,0))+')':'';
+try{localStorage.setItem('mola',JSON.stringify(M))}catch(e){}}
+$('go').addEventListener('click',()=>{if(M.key!==h+name)show();if(from){if(M.at)M.list.push(Date.now()-M.at);M.at=0}else if(used>0&&used<h*3600)M.at=Date.now();show()});
+$('re').addEventListener('click',()=>{M={key:h+name,list:[],at:0};show()});
+setInterval(show,1000);show();
+</script>
+</main>
+<script>
+const C={Adana:[35.32,37],Amasya:[35.83,40.65],Ankara:[32.85,39.93],Antalya:[30.7,36.9],Aydın:[27.84,37.84],Balıkesir:[27.89,39.65],Bolu:[31.61,40.73],Bursa:[29.06,40.19],Denizli:[29.09,37.78],Diyarbakır:[40.22,37.91],Erzurum:[41.27,39.9],Eskişehir:[30.52,39.78],Gaziantep:[37.38,37.07],İstanbul:[28.98,41.02],İzmir:[27.14,38.42],Kayseri:[35.48,38.73],Konya:[32.48,37.87],Mardin:[40.73,37.31],Mersin:[34.64,36.8],Samsun:[36.33,41.29],Trabzon:[39.72,41],Yalova:[29.27,40.65]};
+const L={1:['Bursa-Yalova','Adana-Mersin'],2:['Bursa-Eskişehir','İzmir-Aydın','Samsun-Amasya'],3:['Bursa-İstanbul','Ankara-Eskişehir','Ankara-Bolu'],4:['Ankara-Konya','Antalya-Denizli'],5:['Bursa-Balıkesir-İzmir','Ankara-Kayseri','Antalya-Konya'],6:['İstanbul-Bolu-Ankara','Bursa-Eskişehir-Ankara'],7:['Ankara-Konya-Antalya','Antalya-Denizli-İzmir'],8:['Ankara-Eskişehir-İzmir'],9:['İstanbul-Bursa-Denizli'],10:['İstanbul-Eskişehir-Antalya','Ankara-Gaziantep'],11:['Ankara-Samsun-Trabzon','İstanbul-Bolu-Samsun'],12:['İstanbul-Ankara-Adana'],13:['Ankara-Kayseri-Diyarbakır','Ankara-Erzurum'],14:['İzmir-Ankara-Samsun','Ankara-Kayseri-Mardin'],15:['İstanbul-Samsun-Trabzon','İstanbul-Ankara-Gaziantep']};
+const $=id=>document.getElementById(id),xy=n=>[(C[n][0]-25.5)*80,(42.4-C[n][1])*102];
+let h=2,name=L[2][0],used=0,from=null;
+try{const s=JSON.parse(localStorage.getItem('yol'));if(s&&L[s.h]?.includes(s.name)){h=s.h;name=s.name;used=s.used;from=s.from}}catch(e){}
+const save=()=>{try{localStorage.setItem('yol',JSON.stringify({h,name,used,from}))}catch(e){}};
+function chips(el,list,cur,label,pick){el.innerHTML='';list.forEach(v=>{const b=document.createElement('button');b.textContent=label(v);b.setAttribute('aria-pressed',v==cur);b.onclick=()=>pick(v);el.append(b)})}
+function setup(){
+chips($('hours'),Object.keys(L),h,v=>v+' sa',v=>{h=+v;name=L[v][0];used=0;from=null;setup()});
+chips($('routes'),L[h],name,v=>v.replaceAll('-',' → '),v=>{name=v;used=0;from=null;setup()});
+const n=name.split('-');
+$('road').setAttribute('d','M'+n.map(xy).join('L'));
+const p=n.map(xy),xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),span=a=>Math.max(...a)-Math.min(...a),mid=a=>(Math.max(...a)+Math.min(...a))/2;
+const w=Math.max(260,span(xs)*1.4,span(ys)*1.6*1570/670),H=w*670/1570,z=w/900;
+document.querySelector('svg').setAttribute('viewBox',`${mid(xs)-w/2} ${mid(ys)-H/2} ${w} ${H}`);
+$('road').style.strokeWidth=4*z;$('road').style.strokeDasharray=`${4*z} ${9*z}`;$('done').style.strokeWidth=6*z;
+$('dot').setAttribute('r',11*z);$('dot').style.strokeWidth=9*z;
+document.querySelector('svg path').style.strokeWidth=2*z;
+$('names').innerHTML=p.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${7*z}" fill="#ffd38a"/><text x="${x}" y="${y-18*z}" text-anchor="middle" style="font-size:${24*z}px;stroke-width:${5*z}px">${n[i]}</text>`).join('');
+const R=$('road'),T=R.getTotalLength();
+for(let i=1;i<h;i++){const q=R.getPointAtLength(T*i/h);$('names').insertAdjacentHTML('afterbegin',`<g><title>${i}. dinlenme tesisi</title><rect x="${q.x-7*z}" y="${q.y-7*z}" width="${14*z}" height="${14*z}" rx="${3*z}" fill="#8fd0c0"/><text x="${q.x}" y="${q.y+26*z}" text-anchor="middle" style="font-size:${15*z}px;stroke-width:${4*z}px">${i}. mola</text></g>`)}
+save();draw()}
+function draw(){
+const total=h*3600;let e=used+(from?(Date.now()-from)/1000:0);
+if(e>=total){e=used=total;from=null;save()}
+const k=Math.min(h-1,e/3600|0),r=e-k*3600,rest=r>=3000,left=Math.ceil((rest?3600:3000)-r);
+const f=(k*3000+Math.min(r,3000))/(h*3000),road=$('road'),len=road.getTotalLength()*f,q=road.getPointAtLength(len);
+$('t').textContent=String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+$('info').textContent=(e>=total?'Vardın':rest?(k<h-1?`${k+1}. dinlenme tesisinde 10 dk mola`:'Varışta 10 dk mola'):'50 dk çalışma')+`, ${k+1}. saat / ${h}`;
+$('go').textContent=from?'Duraklat':'Başlat';
+$('dot').setAttribute('cx',q.x);$('dot').setAttribute('cy',q.y);
+$('done').setAttribute('d',road.getAttribute('d'));
+$('done').style.strokeDasharray=`${len} 9999`}
+$('go').onclick=()=>{if(from){used+=(Date.now()-from)/1000;from=null}else if(used<h*3600)from=Date.now();save();draw()};
+$('re').onclick=()=>{used=0;from=null;save();draw()};
+setup();setInterval(draw,500);
+</script>
+</body>
+</html>
