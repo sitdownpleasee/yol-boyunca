@@ -31,7 +31,7 @@ text{font:italic 22px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:#1
 <g id="names"></g><circle id="dot" r="11" fill="#fff3d0" stroke="#ffd38a" stroke-width="9" stroke-opacity=".5"/>
 </svg>
 <p>Süreler yaklaşık otobüs süreleridir; firmaya, molaya ve trafiğe göre değişir. Haritadaki çizgi gerçek karayolunu izlemez.</p>
-<div id="om" style="height:65vh;color:#000"></div><p id="on"></p>
+<p id="ml"></p><div id="om" style="height:65vh;color:#000"></div><p id="on"></p>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -39,7 +39,7 @@ const LF=window.L;
 document.querySelector('svg').style.display='none';
 const map=LF.map('om').setView([39,35],6),grp=LF.layerGroup().addTo(map);
 LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap katkıcıları, rota: OSRM'}).addTo(map);
-let drawn='',pts=[],cum=[],light;
+let drawn='',pts=[],cum=[],light,trail;
 const at=f=>{const d=f*cum[cum.length-1];let i=1;while(i<cum.length-1&&cum[i]<d)i++;const t=(d-cum[i-1])/((cum[i]-cum[i-1])||1),a=pts[i-1],b=pts[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
 async function load(){
 const key=h+name;drawn=key;pts=[];grp.clearLayers();$('on').textContent='Güzergâh yükleniyor…';
@@ -53,11 +53,25 @@ try{localStorage.setItem('rota:'+name,JSON.stringify(line))}catch(e){}
 }catch(e){real=false;line=name.split('-').map(c=>[C[c][1],C[c][0]])}
 if(drawn!==key)return;
 pts=line;cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*.77));
-grp.addLayer(LF.polyline(pts,{color:'#d9480f',weight:5}));map.fitBounds(pts,{padding:[30,30]});
+grp.addLayer(LF.polyline(pts,{color:'#1c2a48',weight:4,opacity:.45}));map.fitBounds(pts,{padding:[30,30]});
 for(let i=1;i<h;i++)grp.addLayer(LF.circleMarker(at(i/h),{radius:7,color:'#0b7a67',fillOpacity:1}).bindTooltip(i+'. mola',{permanent:h<7}));
-light=LF.circleMarker(at(0),{radius:11,color:'#1c2a48',weight:3,fillColor:'#ffd38a',fillOpacity:1});grp.addLayer(light);
+light=LF.circleMarker(at(0),{radius:11,color:'#1c2a48',weight:3,fillColor:'#ffd38a',fillOpacity:1});grp.addLayer(light);trail=LF.polyline([],{color:'#ffc22e',weight:8});grp.addLayer(trail);
 $('on').textContent=real?'':'Yol verisi alınamadı, şehirler düz çizgiyle birleştirildi.'}
-setInterval(()=>{if(drawn!==h+name)load();if(pts.length){const e=Math.min(h*3600,used+(from?(Date.now()-from)/1000:0)),k=Math.min(h-1,e/3600|0);light.setLatLng(at((k*3000+Math.min(e-k*3600,3000))/(h*3000)))}},500);
+setInterval(()=>{if(drawn!==h+name)load();if(pts.length){const e=Math.min(h*3600,used+(from?(Date.now()-from)/1000:0)),k=Math.min(h-1,e/3600|0);const f=(k*3000+Math.min(e-k*3600,3000))/(h*3000),p=at(f),d=f*cum[cum.length-1],on=e>0||!!from;
+light.setLatLng(p).setStyle({opacity:on?1:0,fillOpacity:on?1:0});trail.setLatLngs(on?[...pts.filter((_,i)=>cum[i]<d),p]:[]);light.bringToFront()}},500);
+</script>
+<script>
+let M={key:h+name,list:[],at:0};
+try{const x=JSON.parse(localStorage.getItem('mola'));if(x&&x.key===M.key)M=x}catch(e){}
+const fmt=ms=>{const t=Math.round(ms/1000);return (t/60|0)+' dk '+t%60+' sn'};
+function show(){
+if(M.key!==h+name)M={key:h+name,list:[],at:0};
+const all=M.at?[...M.list,Date.now()-M.at]:M.list;
+$('ml').textContent=all.length?'Durdurma molaları: '+all.map((v,i)=>(i+1)+'. '+fmt(v)).join(', ')+' (toplam '+fmt(all.reduce((a,b)=>a+b,0))+')':'';
+try{localStorage.setItem('mola',JSON.stringify(M))}catch(e){}}
+$('go').addEventListener('click',()=>{if(M.key!==h+name)show();if(from){if(M.at)M.list.push(Date.now()-M.at);M.at=0}else if(used>0&&used<h*3600)M.at=Date.now();show()});
+$('re').addEventListener('click',()=>{M={key:h+name,list:[],at:0};show()});
+setInterval(show,1000);show();
 </script>
 </main>
 <script>
